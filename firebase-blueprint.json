@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Represents an invoice created by the user for rendering services.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The Firebase Auth UID of the user who created this invoice."
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "description": "Unique identifier for this invoice."
+        },
+        "clientName": {
+          "type": "string",
+          "description": "Name of the client receiving the invoice."
+        },
+        "clientEmail": {
+          "type": "string",
+          "description": "Email address of the client."
+        },
+        "story": {
+          "type": "string",
+          "description": "The optional typed paragraph narrative that described the work."
+        },
+        "items": {
+          "type": "array",
+          "description": "Line items detailing services rendered."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "The total amount of the invoice in South African Rands (ZAR)."
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency code, always 'ZAR'."
+        },
+        "status": {
+          "type": "string",
+          "description": "Invoice status: draft, sent, paid, or cancelled.",
+          "enum": ["draft", "sent", "paid", "cancelled"]
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "ISO date string or custom string representing the payment due date."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the invoice was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the invoice was last updated."
+        }
+      },
+      "required": ["userId", "invoiceNumber", "clientName", "clientEmail", "items", "totalAmount", "currency", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/invoices/{invoiceId}": {
+      "schema": "Invoice",
+      "description": "Collection of invoices created by the authenticated users."
+    }
+  }
+}

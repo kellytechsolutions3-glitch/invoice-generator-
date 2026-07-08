@@ -1,0 +1,6 @@
+{
+  "name": "ZAR Invoice Generator",
+  "description": "A professional South African Rand (ZAR) invoice system featuring AI story-to-invoice parsing, PDF export, Google Contacts integration, Gmail sending, Google Drive backup, and a Gemini invoicing chatbot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
